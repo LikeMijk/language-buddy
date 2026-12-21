@@ -1,0 +1,115 @@
+/* Language Buddy (phone) - mobile layout on top of the shared styles.css */
+
+/* Editing happens on the PC. */
+.edit-only { display: none !important; }
+
+html, body { height: 100%; }
+body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
+
+/* ---- layout: content + bottom navigation ---------------------------------- */
+.app { display: flex; flex-direction: column; height: 100dvh; grid-template-columns: none; }
+.main { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.view { padding: calc(16px + env(safe-area-inset-top)) 16px 24px; max-width: 640px; }
+
+.sidebar { display: none; }
+.bottom-nav {
+  flex: none; display: grid; grid-template-columns: repeat(5, 1fr);
+  background: var(--surface); border-top: 1px solid var(--border);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, .05);
+}
+.bottom-nav .nav-item {
+  display: flex; flex-direction: column; align-items: center; gap: 3px; height: auto;
+  padding: 6px 0 4px; font-size: 11px; font-weight: 600; color: var(--muted); border-radius: 12px; background: none;
+}
+.bottom-nav .nav-item svg { width: 22px; height: 22px; }
+.bottom-nav .nav-item.active { color: var(--teal); }
+.bottom-nav .nav-item.active svg { transform: translateY(-1px); }
+.bottom-nav .nav-item:hover { background: none; }
+body.in-session .bottom-nav { display: none; }
+
+/* ---- page header ---------------------------------------------------------- */
+.page-head { flex-wrap: wrap; align-items: center; margin-bottom: 16px; gap: 10px; }
+.page-head h1 { font-size: 25px; white-space: normal; }
+.head-left h1 { white-space: normal; }
+.head-actions { justify-content: flex-start; }
+
+/* ---- cards and grids: one column ----------------------------------------- */
+.grid { grid-template-columns: 1fr; gap: 14px; }
+.span-7, .span-5 { grid-column: auto; }
+.card { padding: 18px; border-radius: 18px; }
+.hero-count .num { font-size: 56px; }
+.hero-options { flex-direction: column; align-items: stretch; }
+.segmented { display: flex; width: 100%; }
+.segmented button { flex: 1; padding: 9px 6px; font-size: 13px; }
+.hero-actions { flex-direction: column; align-items: stretch; }
+.hero-actions .btn { justify-content: center; height: 52px; font-size: 16px; }
+
+.metric-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.metric-row .metric:last-child { grid-column: span 2; }
+.drill-grid { grid-template-columns: 1fr; gap: 12px; }
+.folder-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+.folder-card { padding: 16px; border-radius: 18px; }
+.options-card { flex-direction: column; align-items: stretch; gap: 14px; }
+.options-card > div { min-width: 0; }
+.form-card { max-width: none; }
+.form-card .btn-primary { width: 100%; justify-content: center; height: 52px; }
+.topic-card { flex-direction: column; align-items: stretch; gap: 14px; }
+.topic-card-actions { min-width: 0; }
+.topic-card .chev { display: none; }
+.forms { grid-template-columns: 1fr; }
+.notes { max-height: none; }
+.list-row { flex-wrap: wrap; }
+.list-row .btn { margin-left: auto; }
+.chart { height: 160px; gap: 6px; }
+
+/* ---- practice ------------------------------------------------------------- */
+.practice { padding-top: 4px; }
+.practice-top { margin-bottom: 18px; }
+.quiz-title { margin: -8px 0 14px; }
+.stage { min-height: 0; }
+.type-card { padding: 22px 18px; border-radius: 20px; }
+.prompt .word, .face .word { font-size: 30px; overflow-wrap: anywhere; }
+.subprompt { font-size: 20px; }
+.answer-input { font-size: 18px; height: 54px; }       /* 16px+ stops Android/iOS zooming in */
+.chips { justify-content: center; }
+.chip { width: 52px; height: 42px; font-size: 18px; }
+.type-actions .btn { width: 100%; justify-content: center; height: 50px; font-size: 16px; }
+.flip { height: 260px; }
+.answer-row .btn { height: 58px; }
+.choices { gap: 10px; }
+.choices.four { grid-template-columns: 1fr; }
+.choice { height: 56px; font-size: 16px; }
+.kbd, .below-hint { display: none; }                   /* no keyboard shortcuts on a phone */
+.results h1 { font-size: 24px; }
+.result-stats { gap: 8px; }
+.result-actions { flex-direction: column; }
+.result-actions .btn { justify-content: center; height: 50px; }
+.feedback .answer { font-size: 18px; }
+.modal-actions .btn { height: 46px; flex: 1; justify-content: center; }
+
+/* ---- phone-only screens ----------------------------------------------------- */
+.sync-chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); font-size: 12.5px; font-weight: 650; }
+.sync-chip.ok { background: var(--green-soft); color: var(--green); }
+.sync-chip.warn { background: var(--orange-soft); color: var(--orange); }
+.sync-chip svg { width: 15px; height: 15px; }
+.sync-chip.busy svg { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.more-list { display: grid; gap: 10px; }
+.more-item { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 16px; border-radius: 16px;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); font-weight: 650; font-size: 15px; color: var(--text); }
+.more-item svg { width: 22px; height: 22px; color: var(--teal); flex: none; }
+.more-item .sub { display: block; font-weight: 500; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.more-item .grow { flex: 1; min-width: 0; }
+.welcome h1 { font-family: var(--display); font-size: 28px; margin: 8px 0 6px; }
+.welcome p, .sync-card p { color: var(--muted); line-height: 1.5; font-size: 14.5px; }
+.sync-card .btn { width: 100%; justify-content: center; height: 52px; margin-top: 8px; }
+.steps { padding-left: 20px; color: var(--muted); line-height: 1.55; font-size: 14px; }
+.kv { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.kv:last-child { border-bottom: 0; }
+.kv span { color: var(--muted); }
+
+/* Messages appear above the bottom navigation. */
+.toast { bottom: calc(86px + env(safe-area-inset-bottom)); max-width: calc(100vw - 32px); text-align: center; }
+body.in-session .toast { bottom: calc(24px + env(safe-area-inset-bottom)); }
